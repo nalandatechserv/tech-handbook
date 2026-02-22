@@ -6,6 +6,7 @@ Configure git for command line usage and collaborate development.
 - [List git config](#list-git-config)
 - [Set default editor](#set-default-editor)
 - [Set developer identity](#set-developer-identity)
+- [Set commit template](#set-commit-template)
 
 ## <a name="scope-of-git-config"></a> Scope of `git` config
 Each `git` config falls within a config scope. The releavant scopes are in the table below.
@@ -53,3 +54,22 @@ To set developer identity, run the following command
 git config --<scope> user.name "Your Name"
 git config --<scope> user.email "your.email@example.com"
 ```
+
+## <a name="set-commit-template"></a> Set commit template
+To set commit template, run the following command
+
+```shell
+git config --<scope> commit.template <path/to/template/file>
+```
+
+Note:
+- Message template set will be filled into the commit message editor when initiating commit with
+  `git commit` command.
+- Configured template will be bypassed, if an inline commit message is passed with `-m` option,
+  as in the following command
+  *  `git commit -m <commit message>`
+- Alternatively, a template file's path can be passed as an option into the `git commit` command,
+  as in the following commands
+  *  `git commit --template=<path/to/template/file>`
+  *  `git commit -t <path/to/template/file>`
+  
